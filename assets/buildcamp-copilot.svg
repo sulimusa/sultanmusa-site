@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1350" viewBox="0 0 1200 1350" role="img" aria-labelledby="title desc"><title id="title">Kubernetes Runbook Copilot</title><desc id="desc">Retained cluster history, current state and runbooks feed a tool-calling agent. The agent produces a cited timeline, possible explanations and next checks for engineer review.</desc><rect width="1200" height="1350" fill="#0b0f12"/>
+<rect x="64" y="52" width="570" height="48" rx="24" fill="#122b23" stroke="#2e8f6e" stroke-width="2"/>
+<text x="88" y="64" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" fill="#5ee6b0">AI ENGINEERING BUILDCAMP · COMPLETED</text>
+<text x="64" y="142" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="700" fill="#e7edf0">From RAG to a</text>
+<text x="64" y="218" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="62" font-weight="700" fill="#e7edf0">Kubernetes copilot</text>
+<text x="64" y="310" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="400" fill="#a6bac4">What changed before this failure?</text>
+<rect x="64" y="402" width="340" height="128" rx="18" fill="#131d23" stroke="#2c424c" stroke-width="2"/>
+<text x="234" y="428" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#e7edf0">Cluster history</text>
+<text x="234" y="480" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#a6bac4">Retained changes</text>
+<rect x="430" y="402" width="340" height="128" rx="18" fill="#131d23" stroke="#2c424c" stroke-width="2"/>
+<text x="600" y="428" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#e7edf0">Current state</text>
+<text x="600" y="480" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#a6bac4">Collected resources</text>
+<rect x="796" y="402" width="340" height="128" rx="18" fill="#131d23" stroke="#2c424c" stroke-width="2"/>
+<text x="966" y="428" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#e7edf0">Runbooks</text>
+<text x="966" y="480" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#a6bac4">Relevant context</text>
+<polyline points="234,530 234,572 600,572" fill="none" stroke="#2c424c" stroke-width="4"/>
+<polyline points="966,530 966,572 600,572" fill="none" stroke="#2c424c" stroke-width="4"/>
+<polyline points="600,530 600,610" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<polyline points="590,596 600,610 610,596" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<rect x="216" y="624" width="768" height="140" rx="18" fill="#122b23" stroke="#2e8f6e" stroke-width="2"/>
+<text x="600" y="650" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" fill="#5ee6b0">Investigation agent</text>
+<text x="600" y="710" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="400" fill="#e7edf0">Bounded tools gather the evidence</text>
+<polyline points="600,764 600,817" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<polyline points="590,803 600,817 610,803" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<rect x="64" y="832" width="1072" height="145" rx="18" fill="#131d23" stroke="#2c424c" stroke-width="2"/>
+<text x="600" y="861" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#e7edf0">Cited timeline · Possible explanations</text>
+<text x="600" y="920" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="400" fill="#a6bac4">Missing evidence + next checks</text>
+<polyline points="600,977 600,1025" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<polyline points="590,1011 600,1025 610,1011" fill="none" stroke="#5ee6b0" stroke-width="4"/>
+<text x="600" y="1044" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" font-weight="700" fill="#e7edf0">Engineer reviews the findings</text>
+<text x="600" y="1100" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="400" fill="#a6bac4">Production-mode investigations are read-only.</text>
+<polyline points="64,1176 1136,1176" fill="none" stroke="#2c424c" stroke-width="2"/>
+<text x="64" y="1204" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#5ee6b0">K8s Runbook Copilot</text>
+<text x="64" y="1256" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="400" fill="#a6bac4">Personal lab project · Code, lessons and certificate</text>
+<text x="866" y="1204" dominant-baseline="text-before-edge" text-anchor="start" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#e7edf0">sultanmusa.dev</text>
+</svg>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kubernetes Incident Context &amp; Investigation Assistant — Sultan Musa</title>
-<meta name="description" content="A PydanticAI investigation agent that correlates Kubernetes resource history and logs to speed up incident response.">
+<title>Kubernetes Runbook Copilot — Sultan Musa</title>
+<meta name="description" content="A personal AI engineering capstone combining retained Kubernetes history, current state and runbooks for incident investigation with cited evidence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,33 +39,21 @@
 <div class="wrap">
   <a class="back" href="../index.html#projects">&larr; Projects</a>
   <p class="eyebrow">Personal project</p>
-  <h1>Kubernetes Incident Context &amp; Investigation Assistant</h1>
-  <p class="meta">Python · Kubernetes · Elasticsearch · PydanticAI · Grafana</p>
+  <h1>Kubernetes Runbook Copilot</h1>
+  <p class="meta">Python · Kubernetes · BM25 retrieval · Streamlit · OpenTelemetry</p>
 
   <article>
-    <h2>The problem</h2>
-    <p>
-      When a pod crash-loops or a service degrades, on-call engineers lose time manually correlating Kubernetes
-      resource changes, logs, and runbooks before they can even start fixing anything.
-    </p>
-
-    <h2>The approach</h2>
-    <p>
-      I built a PydanticAI investigation agent with five read-only tools that pulls Kubernetes resource history and
-      deduplicated logs against Elasticsearch-indexed evidence, forces every claim to cite a concrete source, and
-      separates confirmed observations from hypotheses so it never asserts something it didn't actually see.
-    </p>
-
-    <h2>The outcome</h2>
-    <p>
-      Validated with 22 automated tests across three failure scenarios and a 30-case benchmark tracking retrieval
-      quality, latency, and cost.
-    </p>
-
-    <div class="callout">
-      More detail on this project — the agent's tool design, example investigations, and what I'd change next time —
-      is coming soon.
-    </div>
+    <p>My completed AI Engineering Buildcamp capstone investigates a practical question: <strong>what changed before a Kubernetes failure?</strong></p>
+    <h2>How it works</h2>
+    <p>The assistant connects retained cluster history, collected current state and relevant runbooks. Bounded tools provide the evidence for a cited timeline, possible explanations and next checks.</p>
+    <img src="../assets/buildcamp-copilot.svg" width="1200" height="1350" style="width:100%;height:auto;border-radius:12px" alt="Cluster history, current state and runbooks feed an investigation agent. Cited evidence and next checks go to an engineer for review.">
+    <h2>What you can try</h2>
+    <p>The recorded demo covers memory failures after a rollout, a Service-selector mismatch and an outage with missing history. It runs locally without a cluster or API key and replays saved model outputs from fictional lab scenarios.</p>
+    <p>The repository includes a BM25/TF-IDF retrieval comparison, automated tests and CI checks, evaluation notes, monitoring and feedback views, and Docker and Helm deployment options.</p>
+    <h2>Boundaries and next steps</h2>
+    <p>Production-mode investigations are read-only. The separate dev lab supports one explicitly reviewed Service-selector restoration. This is a personal lab project; production effectiveness and incident-response savings have not been established. Human-reviewed evaluation cases remain an important next step.</p>
+    <div class="callout"><a href="../blog/from-rag-to-kubernetes-copilot.html">Read the full Buildcamp story, architecture, lessons and demo instructions.</a></div>
+    <p><a href="https://github.com/sulimusa/k8s-runbook-copilot">Code and documentation</a> · <a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59">Completion certificate</a></p>
   </article>
 
   <footer>

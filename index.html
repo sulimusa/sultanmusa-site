@@ -112,8 +112,8 @@
     </p>
     <div class="links">
       <a class="primary" href="mailto:sulimusa@gmail.com">Email Me</a>
-      <a href="https://github.com/sulimusa/sultanmusa-site/tree/main" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/sultan-musaev" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sulimusa" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sultanmusa/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="blog/index.html">Blog</a>
     </div>
   </header>
@@ -122,13 +122,13 @@
     <h2>Projects</h2>
 
     <div class="project">
-      <span class="tag">Personal project</span>
-      <h3><a href="projects/kubernetes-incident-assistant.html">Kubernetes Incident Context &amp; Investigation Assistant</a></h3>
-      <p><b>Problem:</b> when a pod crash-loops or a service degrades, on-call engineers lose time manually correlating Kubernetes resource changes, logs, and runbooks before they can even start fixing anything.</p>
-      <p><b>Approach:</b> built a PydanticAI investigation agent with five read-only tools that pulls Kubernetes resource history and deduplicated logs against Elasticsearch-indexed evidence, forces every claim to cite a concrete source, and separates confirmed observations from hypotheses so it never asserts something it didn't actually see.</p>
-      <p><b>Outcome:</b> validated with 22 automated tests across three failure scenarios and a 30-case benchmark tracking retrieval quality, latency, and cost.</p>
-      <div class="stack-line"><b>Stack:</b> Python, Kubernetes, Elasticsearch, PydanticAI, Grafana</div>
-      <a class="project-link" href="projects/kubernetes-incident-assistant.html">Read the project &rarr;</a>
+      <span class="tag">Buildcamp capstone · Personal lab project</span>
+      <h3><a href="projects/kubernetes-incident-assistant.html">Kubernetes Runbook Copilot</a></h3>
+      <p><b>Problem:</b> understanding what changed before a Kubernetes failure requires connecting history, current state and runbooks.</p>
+      <p><b>Approach:</b> an investigation agent uses bounded tools to gather evidence and produce a cited timeline, possible explanations and next checks. Production-mode investigations are read-only.</p>
+      <p><b>Explore:</b> three recorded lab investigations, a documented BM25/TF-IDF retrieval comparison, and a demo that runs without a cluster or API key. The capstone passed peer review.</p>
+      <div class="stack-line"><b>Tools:</b> Python, Kubernetes, BM25 retrieval, Streamlit, Docker, Helm, OpenTelemetry</div>
+      <a class="project-link" href="projects/kubernetes-incident-assistant.html">Read the project</a>
     </div>
 
     <div class="project">
@@ -202,6 +202,7 @@
     <div class="extra-role edu-block" hidden>
       <h3>Education &amp; certifications</h3>
       <ul class="edu-list">
+        <li><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59"><b>AI Engineering Buildcamp: From RAG to Agents</b></a> — AI Shipping Labs, certificate issued December 17, 2026</li>
         <li><b>B.S. in Finance</b> — Academy of Management and Production</li>
         <li><b>Network &amp; Computer System Administration</b> — Harry S Truman College</li>
         <li><b>AWS Certified Solutions Architect</b> (Associate)</li>
@@ -217,6 +218,11 @@
     <h2>Blog</h2>
 
     <div class="post-item">
+      <span class="post-date">December 17, 2026</span>
+      <div class="post-title"><a href="blog/from-rag-to-kubernetes-copilot.html">From my first RAG pipeline to a Kubernetes copilot</a></div>
+      <p class="post-excerpt">Buildcamp completed: the subjects I learned, the practical assignments, and a capstone that connects Kubernetes evidence with runbooks. Includes the project, demo instructions and certificate.</p>
+    </div>
+    <div class="post-item">
       <span class="post-date">October 2026</span>
       <div class="post-title"><a href="blog/what-does-an-ai-engineer-do.html">What does an AI engineer actually do? Notes from building my first RAG pipeline</a></div>
       <p class="post-excerpt">Ten years of DevOps work didn't tell me what an AI engineer's day-to-day looks like, so I enrolled in a hands-on buildcamp to find out. Here's what building a retrieval pipeline from scratch actually involved, and where my reliability instincts helped and where they didn't.</p>
@@ -226,7 +232,7 @@
   </section>
 
   <footer>
-    sulimusa@gmail.com · <a href="https://github.com/sulimusa/sultanmusa-site/tree/main" target="_blank" rel="noopener">github.com/sulimusa</a> · <a href="https://linkedin.com/in/sultan-musaev" target="_blank" rel="noopener">linkedin.com/in/sultan-musaev</a>
+    sulimusa@gmail.com · <a href="https://github.com/sulimusa" target="_blank" rel="noopener">github.com/sulimusa</a> · <a href="https://www.linkedin.com/in/sultanmusa/" target="_blank" rel="noopener">linkedin.com/in/sultanmusa</a>
   </footer>
 </div>
 

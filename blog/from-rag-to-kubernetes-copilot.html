@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From my first RAG pipeline to a Kubernetes copilot — Sultan Musa</title>
+<meta name="description" content="What I learned in AI Engineering Buildcamp, the practical assignments, and how I built Kubernetes Runbook Copilot for evidence-based incident investigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f12; --panel:#10161b; --panel-2:#141c22; --line:#223039;
+    --fg:#e7edf0; --fg-muted:#8ea3ad; --accent:#5ee6b0; --accent-dim:#2e8f6e;
+    --font-body:"IBM Plex Sans",system-ui,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8f7; --panel:#ffffff; --panel-2:#f0f3f2; --line:#dde4e2; --fg:#101615; --fg-muted:#55665f; --accent:#0f8f61; --accent-dim:#0b6e4a; }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg); color:var(--fg); font-family:var(--font-body); line-height:1.65; font-size:16.5px; -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:680px; margin:0 auto; padding:0 24px;}
+  .back{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); display:inline-block; margin:40px 0 24px;}
+  .eyebrow{font-family:var(--font-mono); font-size:12px; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px;}
+  h1{font-size:clamp(26px,4.5vw,36px); margin:0 0 14px; font-weight:700; letter-spacing:-.01em; line-height:1.2;}
+  .meta{color:var(--fg-muted); font-size:13.5px; font-family:var(--font-mono); margin-bottom:36px;}
+  article{padding-bottom:40px;}
+  article p{margin:0 0 20px; color:var(--fg);}
+  article h2{font-size:19px; margin:36px 0 14px; font-weight:600;}
+  article ul{margin:0 0 20px; padding-left:22px;}
+  article li{margin-bottom:8px; color:var(--fg);}
+  code{font-family:var(--font-mono); font-size:0.9em; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 6px;}
+  .callout{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent-dim); border-radius:8px; padding:16px 20px; margin:28px 0; color:var(--fg-muted); font-size:15px;}
+  hr{border:none; border-top:1px solid var(--line); margin:40px 0;}
+  footer{padding:20px 0 64px; color:var(--fg-muted); font-size:13px; font-family:var(--font-mono);}
+</style>
+<link rel="canonical" href="https://sultanmusa.dev/blog/from-rag-to-kubernetes-copilot.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From my first RAG pipeline to a Kubernetes copilot">
+<meta property="og:description" content="My AI Engineering Buildcamp journey, practical work and Kubernetes Runbook Copilot capstone.">
+<meta property="og:url" content="https://sultanmusa.dev/blog/from-rag-to-kubernetes-copilot.html">
+<meta property="og:image" content="https://sultanmusa.dev/assets/buildcamp-copilot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Kubernetes history, current state and runbooks feed an investigation agent, which returns cited evidence and next checks for an engineer to review.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.wrap{max-width:800px}.back,.eyebrow{font-size:14px}.meta{font-size:14px}
+figure{margin:32px 0}figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--fg-muted);margin-top:12px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.actions a{border:1px solid var(--accent-dim);border-radius:8px;padding:10px 16px;font-weight:600}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.topic{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:10px}.topic h3{font-size:17px;margin:0 0 8px}.topic p{font-size:16px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}pre code{border:0;padding:0}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:550px){.topic-grid{grid-template-columns:1fr}.wrap{padding:0 20px}.actions a{width:100%;text-align:center}}
+</style>
+</head>
+<body><main class="wrap">
+<a class="back" href="index.html">All articles</a>
+<p class="eyebrow">AI Engineering Buildcamp · Completed</p>
+<h1>From my first RAG pipeline to a Kubernetes copilot</h1>
+<p class="meta">December 17, 2026 · Sultan Musa</p>
+<article>
+<p>Alhamdulillah! I have completed <strong>AI Engineering Buildcamp: From RAG to Agents</strong> and received my certificate from AI Shipping Labs.</p>
+<p>About two months ago, I <a href="what-does-an-ai-engineer-do.html">wrote about building my first RAG pipeline</a> and exploring how AI engineering connects to SRE and DevOps. I wanted to keep sharing as I learned, but studying and building took most of that time. This is the follow-up: what I worked on, what I built, and what I am still improving.</p>
+<div class="actions"><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59">View certificate</a><a href="https://github.com/sulimusa/k8s-runbook-copilot">Explore the project</a></div>
+<figure><img src="../assets/buildcamp-copilot.svg" width="1200" height="1350" alt="Question: what changed before this Kubernetes failure? Retained cluster history, collected current state and relevant runbooks feed a tool-calling investigation agent. It produces a cited timeline, possible explanations and missing evidence or next checks. An engineer reviews the findings; production-mode investigations are read-only."><figcaption>The capstone connects my infrastructure experience with retrieval, tool calling and evaluating AI answers.</figcaption></figure>
+<h2>What the course covered</h2>
+<p>The nine-week program moved from a basic LLM application through retrieval, agents, testing, monitoring and evaluation, followed by a capstone. These are the main subjects I worked through:</p>
+<div class="topic-grid">
+<div class="topic"><h3>LLMs and structured output</h3><p>Calling the OpenAI API, building prompts, and returning structured responses that application code can process.</p></div>
+<div class="topic"><h3>Retrieval-augmented generation</h3><p>Loading documentation, splitting it into chunks, indexing it with minsearch, and adding retrieved context to a prompt.</p></div>
+<div class="topic"><h3>Agents and tool calling</h3><p>Defining tools, processing their arguments and results, and building a loop in which the model can request more information.</p></div>
+<div class="topic"><h3>Testing AI applications</h3><p>Checking application behavior and tool execution, and separating deterministic code checks from variable model responses.</p></div>
+<div class="topic"><h3>Monitoring and feedback</h3><p>Following an agent's execution with traces, inspecting failures, and tracking usage, cost and user feedback.</p></div>
+<div class="topic"><h3>Evaluation</h3><p>Comparing retrieval approaches and assessing answer quality, including the limitations of model-based judges.</p></div>
+</div>
+<h2>The practical assignments</h2>
+<p>My submitted course exercises included:</p>
+<ul><li><strong>Document Processing with AI:</strong> working with documents and structured information.</li>
+<li><strong>A Wikipedia agent:</strong> practicing agents and tool calling.</li>
+<li><strong>Testing a DuckDB SQL agent:</strong> checking agent behavior in a data-querying workflow.</li>
+<li><strong>Monitoring a trivia agent with Logfire:</strong> inspecting what happens during an agent run.</li></ul>
+<p>These exercises gave me smaller pieces to understand and practice before bringing the ideas into my capstone.</p>
+<h2>My capstone: Kubernetes Runbook Copilot</h2>
+<p>The project starts with a familiar incident question: <strong>“What changed before this failure?”</strong> Kubernetes history, the current resource state and relevant runbooks can each explain part of the picture. The assistant brings that evidence into one investigation.</p>
+<p>A collector watches an allowed set of Kubernetes resources and stores sanitized changes. The agent can request bounded reads of retained history, collected current state and runbooks. Its response includes a timeline with citations, possible explanations and the next evidence to check. It is designed to distinguish observations from hypotheses.</p>
+<p>The knowledge base combines public Kubernetes documentation, community runbooks and fictional service-specific runbooks. I compared BM25 and TF-IDF retrieval, documented the trade-offs and added a retrieval check to CI. The project also includes automated tests, a Streamlit interface, monitoring and feedback views, and Docker and Helm deployment options.</p>
+<p>Production-mode investigations are read-only. A separate, isolated development lab supports one explicitly reviewed Service-selector restoration. This is a personal lab project, not a claim of a production deployment or measured incident-response savings.</p>
+<h2>Three investigations you can explore</h2>
+<ul><li><strong>Memory failures after a rollout:</strong> service-specific context suggests useful checks, while configured limits alone do not prove actual memory usage.</li>
+<li><strong>A Service-selector change:</strong> history and current Pod labels reveal a mismatch; extra runbook retrieval adds little to the decisive evidence.</li>
+<li><strong>An outage before collection started:</strong> missing history prevents a confident explanation. The assistant needs to ask for evidence.</li></ul>
+<p>The repository contains saved outputs from actual model runs on these fictional lab scenarios. You can browse the recorded investigations locally without a Kubernetes cluster or an API key.</p>
+<h2>Try the recorded demo</h2>
+<p>With Python 3.11+ and <code>uv</code> installed:</p>
+<pre><code>git clone https://github.com/sulimusa/k8s-runbook-copilot.git
+cd k8s-runbook-copilot
+uv sync --locked --all-extras
+make demo</code></pre>
+<p>Open <code>http://127.0.0.1:8501</code> and select <strong>Recorded investigations</strong>. This mode replays saved investigations; new model runs and live cluster collection require additional setup. The <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/getting-started.md">getting-started guide</a> explains those options.</p>
+<h2>What I learned beyond getting it to run</h2>
+<p><strong>A convincing answer still needs evidence.</strong> A successful API response does not establish that the answer is correct. Citations make claims easier to inspect, but a cited answer can still be wrong.</p>
+<p><strong>Retrieval is something to test.</strong> In my development-set comparison, BM25 performed better on the selection criteria I chose. It did not win every metric, and embeddings and hybrid search were not part of that comparison. Source retrieval scores do not measure diagnosis accuracy.</p>
+<p><strong>Missing history is a real limit.</strong> The collector only knows what it observed while running. It does not provide complete logs, metrics or audit history, and an LLM cannot reconstruct evidence that was never collected.</p>
+<p><strong>Evaluation needs its own review.</strong> I documented mistakes made by the model-based judge. The evaluation cases were developed with AI assistance; independent human review and a held-out evaluation are still needed before treating the results as stronger evidence of effectiveness.</p>
+<h2>What comes next</h2>
+<p>The capstone passed peer review. The feedback gave me concrete improvements to work on: human-reviewed evaluation cases, refreshed investigations after retrieval changes, and clearer presentation of the evidence. I am also revisiting parts of the course and strengthening my Python as I continue improving the project.</p>
+<p>Thank you to <strong>Alexey Grigorev and AI Shipping Labs</strong> for the structured, hands-on course and for answering questions throughout. The practical work helped me connect AI concepts to the operational problems I already care about.</p>
+<div class="actions"><a href="https://github.com/sulimusa/k8s-runbook-copilot">Project and documentation</a><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59">Completion certificate</a></div>
+<p>For the detailed comparisons and limitations, see the project's <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/retrieval-selection.md">retrieval study</a> and <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/history-demo.md">recorded investigation results</a>.</p>
+</article><footer><a href="index.html">All articles</a> · <a href="../index.html">sultanmusa.dev</a></footer>
+</main></body></html>
