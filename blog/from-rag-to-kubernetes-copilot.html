@@ -63,8 +63,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:var(--pa
 <article>
 <p>A Kubernetes Pod restarts after a rollout. Which change matters, and what evidence would help an engineer decide what to do next?</p>
 <p>I built <a href="../projects/kubernetes-incident-assistant.html">Kubernetes Runbook Copilot</a> to investigate that question. The agent uses tools to check cluster history, retrieves relevant runbooks and shows where the evidence runs out.</p>
-<p>This was my capstone for <strong>AI Engineering Buildcamp: From RAG to Agents</strong> at AI Shipping Labs. Two months after <a href="what-does-an-ai-engineer-do.html">building my first retrieval pipeline</a>, I completed the program and earned my certificate.</p>
-<div class="actions"><a href="../assets/Sultan_Musaev_AI_Engineering_Buildcamp_Certificate.pdf" target="_blank" rel="noopener" type="application/pdf">View certificate (PDF)</a><a href="https://github.com/sulimusa/k8s-runbook-copilot">Explore the project</a></div>
+<p>This was my capstone for <strong>AI Engineering Buildcamp: From RAG to Agents</strong> at AI Shipping Labs. Two months after <a href="what-does-an-ai-engineer-do.html">building my first retrieval pipeline</a>, I completed the program.</p>
+<div class="actions"><a href="https://github.com/sulimusa/k8s-runbook-copilot">Explore the project</a></div>
 <figure class="investigation" id="investigation" data-investigation aria-label="Runbook Copilot investigation using fictional lab cases">
       <div class="inv-fallback"><strong>Runbook Copilot · Lab replay</strong>
       <p>Why did cache-api restart? The deployment history shows an image change. Kubernetes recorded a memory failure, and the runbook suggests cache settings that could exceed the container limit. An engineer still needs to verify actual usage.</p>
@@ -112,7 +112,7 @@ make demo</code></pre>
 <h2>How the copilot handles uncertainty</h2>
 <p>In the restart investigation, the runbook’s default settings allow up to 768 MiB of cache across four workers. The container’s limit is 512 MiB. That gives the engineer a specific lead. The copilot recommends checking the actual worker count and memory usage before changing the limit.</p>
 <p>Thank you to <strong>Alexey Grigorev and AI Shipping Labs</strong> for the structured, hands-on course and for answering questions throughout. The practical work helped me connect AI concepts to the operational problems I already care about.</p>
-<div class="actions"><a href="https://github.com/sulimusa/k8s-runbook-copilot">Project and documentation</a><a href="../assets/Sultan_Musaev_AI_Engineering_Buildcamp_Certificate.pdf" target="_blank" rel="noopener" type="application/pdf">Completion certificate (PDF)</a></div>
+<div class="actions"><a href="https://github.com/sulimusa/k8s-runbook-copilot">Project and documentation</a></div>
 <p>For the detailed comparisons and limitations, see the project's <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/retrieval-selection.md">retrieval study</a> and <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/history-demo.md">recorded investigation results</a>.</p>
 </article><footer><a href="index.html">All articles</a> · <a href="../index.html">sultanmusa.dev</a> · <a href="../assets/Sultan_Musaev_Resume_AI_Engineer.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></footer>
 </main></body></html>
