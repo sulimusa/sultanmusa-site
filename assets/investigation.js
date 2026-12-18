@@ -34,7 +34,7 @@
       ]
     }
   ];
-  const colors = ['#78baff','#51e2d0','#bc9cff','#68f6ce','#ffbf74'];
+  const colors = ['#77c5ff','#b6a1ff','#ff90cd','#ffa38b','#ffcc75'];
   // Each illustration has a distinct silhouette, so the topology also works without color.
   const art = [
     `<g stroke-linejoin="round" stroke-width="1.6">
@@ -46,45 +46,45 @@
       <path d="m35 33 12 6 19-10m-28-3 9 4 10-5" stroke="#114376" stroke-width="3" fill="none"/>
       <path d="m17 46 8 4m-8 13 8 4" stroke="#dceeff" stroke-width="2.5"/></g>`,
     `<g stroke-width="1.6" stroke-linejoin="round">
-      <path d="M9 62 50 41 91 62 50 84Z" fill="#124d51" stroke="#318786"/>
-      <path d="M9 62v6l41 22 41-22v-6L50 84Z" fill="#0d343f" stroke="#2b9392"/>
-      <path d="M18 30 50 13 82 30 50 47Z" fill="url(#inv-teal)" stroke="#b3fff4"/>
-      <path d="M18 30 50 47V76L18 59Z" fill="#177777" stroke="#6ceee2"/>
-      <path d="M50 47 82 30V59L50 76Z" fill="#12545d" stroke="#5ee5d0"/>
-      <path d="m29 48 11 6m20 2 11-6" stroke="#b1fff5" stroke-width="3"/></g>`,
+      <path d="M9 62 50 41 91 62 50 84Z" fill="#4b398a" stroke="#9c83ed"/>
+      <path d="M9 62v6l41 22 41-22v-6L50 84Z" fill="#2b265e" stroke="#937bee"/>
+      <path d="M18 30 50 13 82 30 50 47Z" fill="url(#inv-iris)" stroke="#eddeff"/>
+      <path d="M18 30 50 47V76L18 59Z" fill="#6952cd" stroke="#cebfff"/>
+      <path d="M50 47 82 30V59L50 76Z" fill="#473ba7" stroke="#b39dff"/>
+      <path d="m29 48 11 6m20 2 11-6" stroke="#f7eeff" stroke-width="3"/></g>`,
     `<g stroke-width="1.6" stroke-linejoin="round">
-      <path d="M10 34 58 12 89 28V62L42 87 10 71Z" fill="#392f64" stroke="#b49afe"/>
-      <path d="M14 53 42 67 85 45V59L42 80 14 67Z" fill="#c9c2f4" stroke="#ebe6ff"/>
-      <path d="M11 36 56 14 89 31 42 55Z" fill="url(#inv-purple)" stroke="#d6cbff"/>
-      <path d="M11 36 42 55V68L11 52Z" fill="#6951ae" stroke="#bca8ff"/>
-      <path d="m42 32 14-7 13 7-14 7z" fill="#453477"/>
-      <path d="M42 68 89 44V31L42 55Z" fill="#574889" stroke="#a888fb"/>
+      <path d="M10 34 58 12 89 28V62L42 87 10 71Z" fill="#602958" stroke="#f290cb"/>
+      <path d="M14 53 42 67 85 45V59L42 80 14 67Z" fill="#f3c0df" stroke="#ffe4fa"/>
+      <path d="M11 36 56 14 89 31 42 55Z" fill="url(#inv-rose)" stroke="#ffd4ef"/>
+      <path d="M11 36 42 55V68L11 52Z" fill="#b04d88" stroke="#ffa2d7"/>
+      <path d="m42 32 14-7 13 7-14 7z" fill="#82396f"/>
+      <path d="M42 68 89 44V31L42 55Z" fill="#833868" stroke="#f089c9"/>
       <path d="m58 61 10-5v19l-5-2-5 7Z" fill="#9670fa"/></g>`,
-    `<g fill="none" stroke="#68f6ce">
+    `<g fill="none" stroke="#ffa38b">
       <circle cx="50" cy="50" r="47" stroke-width=".35" opacity=".3" stroke-dasharray="1 3"/>
       <circle cx="50" cy="50" r="42" stroke-width=".25" opacity=".4"/>
-      <path d="m17 63 33-17 33 17-33 18Z" fill="#103539" stroke-width=".65"/>
-      <path d="m17 57 33-17 33 17-33 18Z" fill="#15524c" stroke-width=".8"/>
+      <path d="m17 63 33-17 33 17-33 18Z" fill="#4c2338" stroke-width=".65"/>
+      <path d="m17 57 33-17 33 17-33 18Z" fill="#913e47" stroke-width=".8"/>
       <path d="M17 44 50 26 83 44V53L50 71 17 53Z" fill="url(#inv-chip)" stroke-width=".8"/>
-      <path d="M17 44 50 62 83 44 50 26Z" fill="#194945" stroke="#b4fff0" stroke-width=".85"/>
+      <path d="M17 44 50 62 83 44 50 26Z" fill="#9e433d" stroke="#ffd9bc" stroke-width=".85"/>
       <path d="m23 44 27-14 27 14-27 14Z" stroke-width=".45" opacity=".7"/>
       <path d="M50 62v9M22 50l23 13m10 1 23-13" stroke-width=".9" stroke-dasharray="1 1.8"/>
-      <g transform="translate(50 44) scale(1 .68)" stroke="#b4ffec" stroke-width="1.1">
-        <circle r="10.8"/><circle r="3" fill="#aaffef"/>
+      <g transform="translate(50 44) scale(1 .68)" stroke="#ffe8cc" stroke-width="1.1">
+        <circle r="10.8"/><circle r="3" fill="#ffeddb"/>
         ${Array.from({length:7},(_,i)=>`<path d="M0 -3V-14" transform="rotate(${i*360/7})" stroke-linecap="round" stroke-width="2"/>`).join('')}
       </g>
-      <g class="inv-orbit"><circle cx="50" cy="8" r="1.7" fill="#bdffec" stroke="none"/><circle cx="50" cy="92" r="1.2" fill="#58d9c3" stroke="none"/></g>
+      <g class="inv-orbit"><circle cx="50" cy="8" r="1.7" fill="#ffe6c5" stroke="none"/><circle cx="50" cy="92" r="1.2" fill="#ff775c" stroke="none"/></g>
     </g>`,
     `<g stroke-width="1.4" stroke-linejoin="round">
       <path d="M14 39 65 15 78 24V69L27 92 14 83Z" fill="#523828" stroke="#d48c4e"/>
       <path d="M22 29 73 8 86 18V65L35 88 22 78Z" fill="#8a5731" stroke="#eea354"/>
       <path d="M34 38 86 16V65L34 88Z" fill="url(#inv-gold)" stroke="#ffda9b"/>
       <path d="m44 48 30-13m-30 23 18-8m-18 18 11-5" stroke="#633c1e" stroke-width="3.5"/>
-      <circle cx="76" cy="72" r="16" fill="#142127" stroke="#ffd19c" stroke-width="2"/>
+      <circle cx="76" cy="72" r="16" fill="#251b25" stroke="#ffd19c" stroke-width="2"/>
       <path d="m69 72 5 5 9-10" fill="none" stroke="#ffcc8c" stroke-width="3"/></g>`
   ];
   const icon = (i) => `<svg class="inv-icon" aria-hidden="true" viewBox="0 0 100 100">${art[i]}</svg>`;
-  const defs = [['blue','#a4dbff','#5091ee'],['teal','#94fae2','#28b9ad'],['purple','#e3ceff','#9269e0'],['chip','#317f70','#09282b'],['gold','#ffe8be','#ee9855']]
+  const defs = [['blue','#a4dbff','#5091ee'],['iris','#ddcdff','#9070fe'],['rose','#ffc8ed','#f060ac'],['chip','#eb7755','#4d2032'],['gold','#ffe8be','#ee9855']]
     .map(([id,a,b])=>`<linearGradient id="inv-${id}" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
   root.innerHTML = `
     <div class="inv-top"><span>Runbook Copilot <span class="inv-divider">/</span> Lab replay</span>
