@@ -56,6 +56,8 @@ figcaption{font-size:14px;color:var(--fg-muted);margin-top:12px}.actions{display
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}pre code{border:0;padding:0}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:550px){.topic-grid{grid-template-columns:1fr}.wrap{padding:0 20px}.actions a{width:100%;text-align:center}}
 </style>
+<link rel="stylesheet" href="../assets/investigation.css">
+<script defer src="../assets/investigation.js"></script>
 </head>
 <body><main class="wrap">
 <a class="back" href="index.html">All articles</a>
@@ -66,7 +68,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:var(--pa
 <p>Alhamdulillah! I have completed <strong>AI Engineering Buildcamp: From RAG to Agents</strong> and received my certificate from AI Shipping Labs.</p>
 <p>About two months ago, I <a href="what-does-an-ai-engineer-do.html">wrote about building my first RAG pipeline</a> and exploring how AI engineering connects to SRE and DevOps. I wanted to keep sharing as I learned, but studying and building took most of that time. This is the follow-up: what I worked on, what I built, and what I am still improving.</p>
 <div class="actions"><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59">View certificate</a><a href="https://github.com/sulimusa/k8s-runbook-copilot">Explore the project</a></div>
-<figure><img src="../assets/buildcamp-copilot.svg" width="1200" height="1350" alt="Question: what changed before this Kubernetes failure? Retained cluster history, collected current state and relevant runbooks feed a tool-calling investigation agent. It produces a cited timeline, possible explanations and missing evidence or next checks. An engineer reviews the findings; production-mode investigations are read-only."><figcaption>The capstone connects my infrastructure experience with retrieval, tool calling and evaluating AI answers.</figcaption></figure>
+<figure class="investigation" id="investigation" data-investigation aria-label="Runbook Copilot investigation using fictional lab cases">
+      <div class="inv-fallback"><strong>Runbook Copilot · Lab replay</strong>
+      <p>Why did cache-api restart? The deployment history shows an image change. Kubernetes recorded a memory failure, and the runbook suggests cache settings that could exceed the container limit. An engineer still needs to verify actual usage.</p>
+      <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/history-demo.md">Read all three cases</a></div>
+    </figure>
 <h2>What the course covered</h2>
 <p>The nine-week program moved from a basic LLM application through retrieval, agents, testing, monitoring and evaluation, followed by a capstone. These are the main subjects I worked through:</p>
 <div class="topic-grid">

@@ -34,6 +34,8 @@
   hr{border:none; border-top:1px solid var(--line); margin:40px 0;}
   footer{padding:20px 0 64px; color:var(--fg-muted); font-size:13px; font-family:var(--font-mono);}
 </style>
+<link rel="stylesheet" href="../assets/investigation.css">
+<script defer src="../assets/investigation.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -46,7 +48,11 @@
     <p>My completed AI Engineering Buildcamp capstone investigates a practical question: <strong>what changed before a Kubernetes failure?</strong></p>
     <h2>How it works</h2>
     <p>The assistant connects retained cluster history, collected current state and relevant runbooks. Bounded tools provide the evidence for a cited timeline, possible explanations and next checks.</p>
-    <img src="../assets/buildcamp-copilot.svg" width="1200" height="1350" style="width:100%;height:auto;border-radius:12px" alt="Cluster history, current state and runbooks feed an investigation agent. Cited evidence and next checks go to an engineer for review.">
+    <figure class="investigation" id="investigation" data-investigation aria-label="Runbook Copilot investigation using fictional lab cases">
+      <div class="inv-fallback"><strong>Runbook Copilot · Lab replay</strong>
+      <p>Why did cache-api restart? The deployment history shows an image change. Kubernetes recorded a memory failure, and the runbook suggests cache settings that could exceed the container limit. An engineer still needs to verify actual usage.</p>
+      <a href="https://github.com/sulimusa/k8s-runbook-copilot/blob/main/docs/history-demo.md">Read all three cases</a></div>
+    </figure>
     <h2>What you can try</h2>
     <p>The recorded demo covers memory failures after a rollout, a Service-selector mismatch and an outage with missing history. It runs locally without a cluster or API key and replays saved model outputs from fictional lab scenarios.</p>
     <p>The repository includes a BM25/TF-IDF retrieval comparison, automated tests and CI checks, evaluation notes, monitoring and feedback views, and Docker and Helm deployment options.</p>
