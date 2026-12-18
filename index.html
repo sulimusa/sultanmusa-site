@@ -1,252 +1,114 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sultan Musa — Sr. DevOps / SRE Engineer</title>
-<meta name="description" content="Sultan Musa, Senior DevOps / SRE Engineer — 10 years across AWS, Azure, GCP, Kubernetes and infrastructure automation, now building AI engineering systems.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    color-scheme:only dark;
-    --bg:#0e0e19; --panel:#171728; --panel-2:#1d1d33; --line:#34344f;
-    --fg:#f6f5ff; --fg-muted:#b2b2ce; --accent:#ffa38b; --link:#bbafff; --on-accent:#23131b; --accent-dim:#c56a61;
-    --warn:#f2c14e; --font-body:"IBM Plex Sans",system-ui,sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,monospace;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ color-scheme:only light; --bg:#faf9ff; --panel:#ffffff; --panel-2:#f1effa; --line:#ddd9ef; --fg:#19182b; --fg-muted:#575471; --accent:#b13a29; --link:#5535b2; --on-accent:#fff; --accent-dim:#943622; }
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg); color:var(--fg); font-family:var(--font-body);
-    line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--link); text-decoration:none;}
-  a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
-  .wrap{max-width:860px; margin:0 auto; padding:0 24px;}
-  header.site{padding:64px 0 36px; border-bottom:1px solid var(--line);}
-  .eyebrow{font-family:var(--font-mono); font-size:13px; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin:0 0 10px;}
-  h1{font-size:clamp(28px,4vw,40px); margin:0 0 6px; font-weight:700; letter-spacing:-.01em;}
-  .role{font-size:17px; color:var(--fg-muted); margin:0 0 18px;}
-  .summary{max-width:620px; color:var(--fg); font-size:15.5px;}
-  .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
-  .links a{
-    font-family:var(--font-mono); font-size:13px; border:1px solid var(--line); border-radius:7px;
-    padding:7px 12px; color:var(--fg); background:var(--panel);
-  }
-  .links a:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
-  .links a.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent); font-weight:600;}
-  .links a.primary:hover{opacity:.9; color:var(--on-accent);}
-  section{padding:40px 0; border-bottom:1px solid var(--line);}
-  section:last-of-type{border-bottom:none;}
-  h2{font-family:var(--font-mono); font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-muted); margin:0 0 22px; display:flex; align-items:center; gap:10px;}
-  h2::before{content:""; width:16px; height:1px; background:var(--accent-dim); display:inline-block;}
-
-  .project{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:16px;}
-  .project:last-child{margin-bottom:0;}
-  .project h3{margin:0 0 4px; font-size:17px;}
-  .project .tag{font-family:var(--font-mono); font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:.05em;}
-  .project p{color:var(--fg-muted); font-size:14.5px; margin:10px 0 0;}
-  .project p b{color:var(--fg); font-weight:600;}
-  .project .stack-line{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); margin-top:14px;}
-  .project .stack-line b{color:var(--fg); font-weight:500;}
-
-  .role-row{display:flex; justify-content:space-between; gap:16px; margin-bottom:18px; padding-bottom:18px; border-bottom:1px dashed var(--line);}
-  .role-row:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
-  .role-row[hidden]{display:none;}
-  .role-main h3{margin:0 0 2px; font-size:15.5px;}
-  .role-main .company{color:var(--accent); font-size:13.5px;}
-  .role-main p{color:var(--fg-muted); font-size:13.5px; margin:6px 0 0; max-width:480px;}
-  .role-date{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); white-space:nowrap; padding-top:3px;}
-
-  .full-experience-btn{
-    margin-top:4px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--line); border-radius:7px;
-    padding:8px 14px; background:var(--panel); color:var(--fg); cursor:pointer;
-  }
-  .full-experience-btn:hover{border-color:var(--accent); color:var(--accent);}
-
-  .project h3 a{color:inherit;}
-  .project h3 a:hover{color:var(--accent);}
-  .project-link{display:inline-block; margin-top:14px; font-family:var(--font-mono); font-size:12px; color:var(--accent);}
-  .project-link:hover{text-decoration:underline;}
-
-  .edu-block{padding-top:4px;}
-  .edu-block h3{font-size:14px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--fg-muted); margin:4px 0 14px; font-weight:600;}
-
-  .post-item{padding:16px 0; border-bottom:1px dashed var(--line);}
-  .post-item:last-child{border-bottom:none; padding-bottom:0;}
-  .post-item .post-date{font-family:var(--font-mono); font-size:12px; color:var(--fg-muted); display:block; margin-bottom:4px;}
-  .post-item .post-title{font-size:15.5px; font-weight:600;}
-  .post-item .post-title a{color:var(--fg);}
-  .post-item .post-title a:hover{color:var(--accent);}
-  .post-item .post-excerpt{color:var(--fg-muted); font-size:13.5px; margin:6px 0 0; max-width:620px;}
-
-  .edu-list{list-style:none; margin:0; padding:0; font-size:14.5px; color:var(--fg-muted);}
-  .edu-list li{padding:6px 0;}
-  .edu-list b{color:var(--fg); font-weight:500;}
-
-  footer{padding:40px 0 64px; color:var(--fg-muted); font-size:13px; font-family:var(--font-mono);}
-  footer a{color:var(--fg-muted);}
-  footer a:hover{color:var(--accent);}
-
-  @media (max-width:560px){
-    .role-row{flex-direction:column;}
-    .role-date{order:-1;}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000a25">
+  <title>Sultan Musaev — AI Engineer | Senior DevOps Engineer | Senior Site Reliability Engineer</title>
+  <meta name="description" content="Sultan Musaev is open to AI Engineer, Senior DevOps Engineer and Senior Site Reliability Engineer roles. Explore his AI agents, cloud infrastructure and release automation work.">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/typography.css?v=3">
+  <link rel="stylesheet" href="assets/portfolio.css?v=4">
+  <script defer src="assets/portfolio.js?v=2"></script>
 </head>
-<body>
-
-<div class="wrap">
-  <header class="site">
-    <p class="eyebrow">Available now · Hoffman Estates, IL (Chicago area)</p>
-    <h1>Sultan Musa</h1>
-    <p class="role">Senior DevOps / SRE Engineer — 10 years across AWS, Azure &amp; GCP, now building AI engineering systems</p>
-    <p class="summary">
-      I design and operate cloud infrastructure that stays up: multi-region disaster recovery,
-      Kubernetes platforms, and release automation for regulated financial-services systems.
-      Lately I've been applying that same reliability discipline to AI systems — retrieval
-      pipelines, agent tooling, and the evaluation harnesses that keep them honest.
-    </p>
-    <div class="links">
-      <a class="primary" href="mailto:sulimusa@gmail.com">Email Me</a>
-      <a href="https://github.com/sulimusa" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/sultanmusa/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="blog/index.html">Blog</a>
+<body id="top">
+<a class="skip" href="#about">Skip to content</a>
+<div id="light" aria-hidden="true"></div>
+<div class="layout">
+  <header>
+    <div class="intro">
+      <h1><a href="#top">Sultan Musaev</a></h1>
+      <p class="role"><strong>AI Engineer</strong> <span class="divider" aria-hidden="true">|</span> <span>Sr. DevOps &amp; SRE</span></p>
+      <p class="mission">I build AI agents, automate software delivery and keep cloud platforms reliable.</p>
+      <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Hoffman Estates, IL · Chicago area</p>
+    </div>
+    <nav aria-label="Portfolio">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#blog">Writing</a>
+    </nav>
+    <div class="contact">
+      <a class="resume" href="assets/Sultan_Musaev_Resume_AI_Engineer.pdf" target="_blank" rel="noopener" aria-label="View résumé (PDF, 2 pages, opens in a new tab)">View résumé <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/sulimusa" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.58.1.8-.25.8-.56v-2.2c-3.29.72-3.98-1.4-3.98-1.4-.54-1.36-1.32-1.72-1.32-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.06 1.8 2.76 1.28 3.44.98.11-.76.41-1.28.75-1.57-2.62-.3-5.38-1.3-5.38-5.83 0-1.28.46-2.34 1.22-3.16-.12-.3-.53-1.5.12-3.12 0 0 1-.31 3.25 1.21a11.2 11.2 0 0 1 5.91 0c2.25-1.52 3.24-1.21 3.24-1.21.65 1.62.24 2.82.12 3.12.76.82 1.22 1.88 1.22 3.16 0 4.54-2.76 5.53-5.4 5.82.43.37.81 1.09.81 2.2v3.22c0 .32.21.67.81.56A11.8 11.8 0 0 0 12 .5Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/sultanmusa/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.4 8.2h3.3v10.4H4.4Zm1.65-5.3a1.93 1.93 0 1 0 0 3.86 1.93 1.93 0 0 0 0-3.86Zm4.1 5.3h3.1v1.42h.04c.44-.82 1.51-1.7 3.1-1.7 3.32 0 3.93 2.18 3.93 5.02v5.66h-3.25v-5.02c0-1.2-.03-2.75-1.68-2.75-1.67 0-1.94 1.3-1.94 2.66v5.11h-3.3Z"/></svg></a>
+      <a href="mailto:sulimusa@gmail.com" aria-label="Email Sultan Musaev" title="sulimusa@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="1.6" y="4" width="20.8" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
     </div>
   </header>
+  <main>
+    <section id="about" tabindex="-1">
+      <h2>About</h2>
+      <p>When I build an AI agent, I start with a question. <em>What does it need to know before it can act?</em></p>
+      <p>For a <a href="projects/flower-store-ai-ordering-assistant.html">flower shop</a>, that means checking live inventory before taking an order. For <a href="projects/kubernetes-incident-assistant.html">Kubernetes Runbook Copilot</a>, it means tracing a failure back to a deployment and saying when the evidence is incomplete.</p>
+      <p>I’ve spent ten years working in DevOps and site reliability. At <strong>Broadridge</strong>, I automated release preparation across 12+ microservices, saving the team 4–6 hours each week.</p>
+      <p>I’m open to <strong>AI Engineer</strong>, <strong>Senior DevOps Engineer</strong> and <strong>Senior Site Reliability Engineer</strong> roles. <a href="mailto:sulimusa@gmail.com">Get in touch ↗</a></p>
+    </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
+    <section id="projects" tabindex="-1">
+      <h2>AI projects</h2>
+      <a class="feature" href="projects/kubernetes-incident-assistant.html">
+        <img src="assets/copilot.svg" alt="" width="168" height="126" loading="lazy">
+        <div><div class="date">Personal lab · AI Engineering Buildcamp</div>
+          <h3>Kubernetes Runbook Copilot <span aria-hidden="true">↗</span></h3>
+          <p>I built a Python agent that checks cluster history and cites relevant runbooks. In development tests, the expected source appeared in its top three results for 34 of 35 answerable queries.</p>
+          <ul class="tools"><li>Python</li><li>OpenAI SDK</li><li>BM25</li><li>OpenTelemetry</li></ul>
+        </div>
+      </a>
+      <a class="feature" href="projects/flower-store-ai-ordering-assistant.html">
+        <img src="assets/florist.svg" alt="" width="168" height="126" loading="lazy">
+        <div><div class="date">Client project · In production</div>
+          <h3>Flower shop ordering assistant <span aria-hidden="true">↗</span></h3>
+          <p>I deployed a LangGraph assistant that retrieves current inventory, helps customers choose flowers and guides them through Stripe checkout in the same conversation.</p>
+          <ul class="tools"><li>LangGraph</li><li>LangChain</li><li>Cloudflare Workers</li><li>Stripe</li></ul>
+        </div>
+      </a>
+    </section>
 
-    <div class="project">
-      <span class="tag">Buildcamp capstone · Personal lab project</span>
-      <h3><a href="projects/kubernetes-incident-assistant.html">Kubernetes Runbook Copilot</a></h3>
-      <p><b>Problem:</b> understanding what changed before a Kubernetes failure requires connecting history, current state and runbooks.</p>
-      <p><b>Approach:</b> an investigation agent uses bounded tools to gather evidence and produce a cited timeline, possible explanations and next checks. Production-mode investigations are read-only.</p>
-      <p><b>Explore:</b> three recorded lab investigations, a documented BM25/TF-IDF retrieval comparison, and a demo that runs without a cluster or API key.</p>
-      <div class="stack-line"><b>Tools:</b> Python, Kubernetes, BM25 retrieval, Streamlit, Docker, Helm, OpenTelemetry</div>
-      <a class="project-link" href="projects/kubernetes-incident-assistant.html">Read the project</a>
-    </div>
+    <section id="experience" tabindex="-1">
+      <h2>Experience</h2>
+      <article>
+        <div class="date">Sep 2025 – Jul 2026</div>
+        <h3>Senior Site Reliability Engineer <span>· Broadridge</span></h3>
+        <p>I managed 20+ Terraform stacks across two AWS regions for post-trade processing. I automated ECR image promotion, Jira ticket extraction and changelog generation.</p>
+        <ul class="tools"><li>AWS</li><li>Terraform</li><li>Kubernetes</li><li>Python</li></ul>
+      </article>
+      <article>
+        <div class="date">Apr – Sep 2025</div>
+        <h3>DevOps / Infrastructure Automation Lead <span>· Broadridge</span></h3>
+        <p>I led VM provisioning automation across four global data centers. Moving PowerShell workflows into Jenkins cut setup time from at least two days to 30–45 minutes, depending on the applications installed.</p>
+        <ul class="tools"><li>Jenkins</li><li>PowerShell</li><li>VMware</li><li>Zerto</li></ul>
+      </article>
+      <article>
+        <div class="date">Nov 2021 – Apr 2025</div>
+        <h3>Senior DevOps Engineer <span>· Broadridge</span></h3>
+        <p>I designed disaster recovery for the AWS revenue reporting pipeline, tested failover across environments and defined service level objectives and error budgets.</p>
+        <ul class="tools"><li>Lambda</li><li>Glue</li><li>Redshift</li><li>Terraform</li></ul>
+      </article>
+      <details>
+        <summary>Earlier experience <span>2016 – 2021</span></summary>
+        <article><div class="date">Jan – Nov 2021</div><h3>Senior DevOps Consultant <span>· Inspire11</span></h3>
+          <p>I built Terraform infrastructure and contributed workflow modules for a migration from AWS Step Functions to Apache Airflow.</p></article>
+        <article><div class="date">Mar 2019 – Dec 2020</div><h3>Cloud, DevOps &amp; Security Engineer <span>· Slalom Build</span></h3>
+          <p>I delivered AWS and Azure infrastructure for four enterprise clients and completed internal GCP training.</p></article>
+        <article><div class="date">Sep 2016 – Feb 2019</div><h3>DevOps Engineer · Unix Systems Administrator / DBA <span>· Morningstar</span></h3>
+          <p>I automated builds and deployments with Jenkins and Docker, managed AWS infrastructure and investigated production errors.</p></article>
+      </details>
+      <a class="more" href="assets/Sultan_Musaev_Resume_AI_Engineer.pdf" download>Download résumé (PDF, 2 pages) <span aria-hidden="true">↓</span></a>
+    </section>
 
-    <div class="project">
-      <span class="tag">Client work</span>
-      <h3><a href="projects/flower-store-ai-ordering-assistant.html">Flower Store: AI ordering assistant</a></h3>
-      <p><b>Problem:</b> a small retailer needed to take orders conversationally against live, changing inventory without a person picking up every call or chat.</p>
-      <p><b>Approach:</b> built a LangChain/LangGraph conversational ordering flow backed by a RAG pipeline over live product and inventory data, deployed on Cloudflare Workers with Stripe checkout built directly into the flow so an order could close without a handoff.</p>
-      <p><b>Outcome:</b> delivered and running in production for a paying client.</p>
-      <div class="stack-line"><b>Stack:</b> LangChain, LangGraph, Cloudflare Workers, Stripe</div>
-      <a class="project-link" href="projects/flower-store-ai-ordering-assistant.html">Read the project &rarr;</a>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-
-    <div class="role-row">
-      <div class="role-main">
-        <h3>Sr. Site Reliability Engineer, Post-Trade Processing Platform</h3>
-        <div class="company">Broadridge Financial Solutions</div>
-        <p>20+ Terraform stacks across primary and DR regions, cross-region S3 replication with zero-downtime failover, incident response and release automation across 12+ microservices.</p>
-      </div>
-      <div class="role-date">09/2025 – 07/2026</div>
-    </div>
-
-    <div class="role-row">
-      <div class="role-main">
-        <h3>DevOps / Infrastructure Automation Lead</h3>
-        <div class="company">Broadridge Financial Solutions</div>
-        <p>Led IaC initiative automating VM provisioning across 4 global datacenters; converted PowerShell automation into Jenkins CI/CD pipelines.</p>
-      </div>
-      <div class="role-date">04/2025 – 09/2025</div>
-    </div>
-
-    <div class="role-row extra-role" hidden>
-      <div class="role-main">
-        <h3>Sr. DevOps Engineer, Cloud Data Platform (Revenue Reporting)</h3>
-        <div class="company">Broadridge Financial Solutions</div>
-        <p>Owned disaster recovery for an AWS ETL pipeline; defined SLIs, SLOs, and error budgets for the platform.</p>
-      </div>
-      <div class="role-date">11/2021 – 04/2025</div>
-    </div>
-
-    <div class="role-row extra-role" hidden>
-      <div class="role-main">
-        <h3>Sr. DevOps Consultant</h3>
-        <div class="company">Inspire11</div>
-        <p>Lambda-to-Airflow migration; Terraform-provisioned Airflow infrastructure.</p>
-      </div>
-      <div class="role-date">01/2021 – 11/2021</div>
-    </div>
-
-    <div class="role-row extra-role" hidden>
-      <div class="role-main">
-        <h3>Cloud, DevOps &amp; Security Engineer</h3>
-        <div class="company">Slalom Build</div>
-        <p>Multi-cloud delivery across insurance, animal health, automotive, and industrial clients on AWS, Azure, and GCP.</p>
-      </div>
-      <div class="role-date">03/2019 – 12/2020</div>
-    </div>
-
-    <div class="role-row extra-role" hidden>
-      <div class="role-main">
-        <h3>DevOps Engineer · Unix Systems Administrator / DBA</h3>
-        <div class="company">Morningstar</div>
-        <p>CI/CD pipelines with Jenkins and Docker; AWS IAM, RDS, and Auto Scaling management.</p>
-      </div>
-      <div class="role-date">09/2016 – 02/2019</div>
-    </div>
-
-    <div class="extra-role edu-block" hidden>
-      <h3>Education &amp; certifications</h3>
-      <ul class="edu-list">
-        <li><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59"><b>AI Engineering Buildcamp: From RAG to Agents</b></a> — AI Shipping Labs, certificate issued December 17, 2026</li>
-        <li><b>B.S. in Finance</b> — Academy of Management and Production</li>
-        <li><b>Network &amp; Computer System Administration</b> — Harry S Truman College</li>
-        <li><b>AWS Certified Solutions Architect</b> (Associate)</li>
-        <li><b>Red Hat Certified Systems Administrator</b> (RHCSA)</li>
-        <li><b>Certified Kubernetes Administrator</b> (CKA, in progress)</li>
-      </ul>
-    </div>
-
-    <button type="button" id="toggle-experience" class="full-experience-btn" aria-expanded="false">Full experience</button>
-  </section>
-
-  <section id="blog">
-    <h2>Blog</h2>
-
-    <div class="post-item">
-      <span class="post-date">December 17, 2026</span>
-      <div class="post-title"><a href="blog/from-rag-to-kubernetes-copilot.html">From my first RAG pipeline to a Kubernetes copilot</a></div>
-      <p class="post-excerpt">Buildcamp completed: the subjects I learned, the practical assignments, and a capstone that connects Kubernetes evidence with runbooks. Includes the project, demo instructions and certificate.</p>
-    </div>
-    <div class="post-item">
-      <span class="post-date">October 2026</span>
-      <div class="post-title"><a href="blog/what-does-an-ai-engineer-do.html">What does an AI engineer actually do? Notes from building my first RAG pipeline</a></div>
-      <p class="post-excerpt">Ten years of DevOps work didn't tell me what an AI engineer's day-to-day looks like, so I enrolled in a hands-on buildcamp to find out. Here's what building a retrieval pipeline from scratch actually involved, and where my reliability instincts helped and where they didn't.</p>
-    </div>
-
-    <a href="blog/index.html" class="full-experience-btn" style="display:inline-block;">All posts</a>
-  </section>
-
-  <footer>
-    sulimusa@gmail.com · <a href="https://github.com/sulimusa" target="_blank" rel="noopener">github.com/sulimusa</a> · <a href="https://www.linkedin.com/in/sultanmusa/" target="_blank" rel="noopener">linkedin.com/in/sultanmusa</a>
-  </footer>
+    <section id="blog" tabindex="-1">
+      <h2>Writing</h2>
+      <a class="post" href="blog/from-rag-to-kubernetes-copilot.html"><div class="date">December 2026</div><h3>From my first RAG pipeline to a Kubernetes copilot <span aria-hidden="true">↗</span></h3><p>How I tested retrieval and learned when an agent should ask for more evidence.</p></a>
+      <a class="post" href="blog/what-does-an-ai-engineer-do.html"><div class="date">October 2026</div><h3>What does an AI engineer actually do? <span aria-hidden="true">↗</span></h3><p>Notes from building my first retrieval pipeline through the eyes of an SRE.</p></a>
+      <a class="more" href="blog/index.html">All articles <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="credentials">
+      <h2>Education &amp; credentials</h2>
+      <p><a href="https://aishippinglabs.com/certificates/2fc55dd3-4e18-4e2c-aff4-114e98ca2a59">AI Engineering Buildcamp: From RAG to Agents ↗</a><br>AI Shipping Labs · September–December 2026 · Certificate of completion</p>
+      <ul><li>Bachelor’s degree in Economics, Institute of Business Career, 2020</li><li>Network &amp; Computer System Administration coursework, Harry S Truman College</li><li>AWS Certified Solutions Architect – Associate</li><li>Red Hat Certified System Administrator (RHCSA)</li><li>Certified Kubernetes Administrator (CKA, in progress)</li></ul>
+    </section>
+    <footer><a href="mailto:sulimusa@gmail.com">sulimusa@gmail.com</a><a href="#top">Back to top ↑</a></footer>
+  </main>
 </div>
-
-<script>
-  var toggleBtn = document.getElementById('toggle-experience');
-  var extraRoles = document.querySelectorAll('.extra-role');
-  toggleBtn.addEventListener('click', function () {
-    var expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-    extraRoles.forEach(function (row) { row.hidden = expanded; });
-    toggleBtn.textContent = expanded ? 'Full experience' : 'Show less';
-    toggleBtn.setAttribute('aria-expanded', String(!expanded));
-  });
-</script>
-
 </body>
 </html>

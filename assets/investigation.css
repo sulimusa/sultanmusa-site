@@ -1,42 +1,39 @@
 /* A self-contained, dark instrument panel on both site themes. */
 .investigation {
-  position:relative;
-  width:min(990px,100vw - 56px);
-  left:50%;
-  transform:translateX(-50%);
+  width:100%;
   margin:36px 0;
   scroll-margin-top:20px;
   container-type:inline-size;
-  border:1px solid #383754;
+  border:1px solid #23375a;
   border-radius:21px;
   overflow:hidden;
-  background:linear-gradient(125deg,#201e3b,#111124 48%,#181629);
-  color:#f8f7ff;
+  background:linear-gradient(125deg,#011540,#04112c 48%,#041c42);
+  color:#e2e8f0;
   color-scheme:only dark;
   box-shadow:0 12px 44px #020f191a;
   line-height:1.35;
-  --muted:#bcbad5;
-  --coral:#ffa38b;
+  --muted:#b9c7db;
+  --ocean:#43c9db;
 }
 .investigation button {
   appearance:none; border:0; background:none; color:inherit; font:inherit;
   cursor:pointer; padding:0; border-radius:9px; touch-action:manipulation;
 }
-.investigation a { color:#c8bdff; }
+.investigation a { color:#95c4fa; }
 .investigation :is(button,a):focus-visible {outline:2px solid #f5fcff; outline-offset:2px}
 .inv-top,.inv-footer,.inv-notehead {display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .inv-top,.inv-footer {justify-content:space-between; padding:14px 4cqw; color:var(--muted)}
 .inv-top {font:500 12px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.085em;border-bottom:1px solid #b7e4ff1f}
-.inv-top>span {color:var(--coral)}
+.inv-top>span {color:var(--ocean)}
 .inv-divider {margin:0 6px;color:#627d8c}
 .investigation .inv-motion {display:flex;align-items:center;gap:7px;padding:8px 9px;min-width:76px;letter-spacing:0}
 .inv-motion:hover,.inv-cases button:hover {color:white;background:#ffffff0e}
 .inv-cases {
   display:flex; margin:24px auto 0; width:fit-content;
-  background:#0c0c1b; border:1px solid #3a3853; border-radius:12px; padding:4px;
+  background:#04112c; border:1px solid #23375a; border-radius:12px; padding:4px;
 }
-.inv-cases button {font-size:14px;font-weight:500;color:#c7c5df;padding:9px 20px}
-.inv-cases button[aria-pressed=true] {background:#ffa38b; color:#201224; font-weight:600}
+.inv-cases button {font-size:14px;font-weight:500;color:#b9c7db;padding:9px 20px}
+.inv-cases button[aria-pressed=true] {background:#01a2b7; color:#000a25; font-weight:600}
 .investigation .inv-question {
   margin:20px 12px 0; text-align:center; font-size:clamp(22px,3.1cqw,31px);
   letter-spacing:-.025em; font-weight:600; line-height:1.2; text-wrap:balance;
@@ -44,7 +41,7 @@
 .inv-map {
   --compact:0;
   position:relative; height:338px; isolation:isolate;
-  background:radial-gradient(ellipse 24% 55% at 55% 50%, #ff866223,transparent);
+  background:radial-gradient(ellipse 24% 55% at 55% 50%, #01a2b723,transparent);
 }
 .inv-map::before {
   content:""; position:absolute; inset:0; z-index:-1;
@@ -74,21 +71,26 @@
 .inv-node:is(:hover,:focus-visible,[aria-pressed=true]) b {color:var(--tone)}
 .inv-node[aria-pressed=true] b {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .inv-note {
-  margin:0 4cqw; padding:16px 20px; background:#090919aa; border:1px solid #393751;
+  margin:0 4cqw; padding:16px 20px; background:#000a25aa; border:1px solid #23375a;
   border-left:3px solid var(--tone);border-radius:4px 12px 12px 4px;
 }
 .inv-notehead strong {font-size:16px; font-weight:600}
 .inv-notehead span {font:500 13px var(--font-mono);color:var(--tone)}
-.inv-note p,.inv-fallback p {margin:7px 0 0;font-size:16px; line-height:1.5; color:#d3d1e7}
+.inv-note p,.inv-fallback p {margin:7px 0 0;overflow-wrap:anywhere;font-size:16px; line-height:1.5; color:#cbd5e1}
 .inv-footer {font-size:14px;padding-block:17px 20px}
 .inv-footer a:after,.inv-fallback a:after {content:" ↗"}
 .inv-fallback {padding:26px}
 .inv-fallback p {margin-bottom:12px}
 @media(max-width:600px) {
-  .investigation {width:calc(100vw - 24px);border-radius:15px}
+  .investigation {border-radius:15px}
 }
-@container (max-width:740px) {
-  .inv-map {--compact:1;height:348px;background-position:center;background:radial-gradient(ellipse 34% 34% at 30% 68%,#ff866222,transparent)}
+@container (600px < width <= 740px) {
+  .inv-map {height:296px}
+  .inv-n0,.inv-n1,.inv-n2 {width:190px}
+}
+@container (max-width:600px) {
+  .investigation :is(.inv-n0,.inv-n1,.inv-n2):focus-visible {outline-offset:0}
+  .inv-map {--compact:1;height:348px;background-position:center;background:radial-gradient(ellipse 34% 34% at 30% 68%,#01a2b722,transparent)}
   .inv-n0,.inv-n1,.inv-n2 {width:32%;height:113px;top:10px;left:17%;transform:translateX(-50%);flex-direction:column;gap:4px;text-align:center}
   .inv-n1 {left:50%}
   .inv-n2 {left:83%}
@@ -114,3 +116,6 @@
   .inv-cases button {font-size:11px;padding-inline:5px}
   .inv-top {font-size:10px}
 }
+
+.investigation a:hover,.investigation .inv-motion:hover,.inv-cases button[aria-pressed=false]:hover{color:#5eead4}
+.inv-cases button[aria-pressed=true]:hover{background:#5eead4}
