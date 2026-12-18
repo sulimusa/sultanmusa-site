@@ -34,7 +34,7 @@
       ]
     }
   ];
-  const colors = ['#77c5ff','#b6a1ff','#ff90cd','#ffa38b','#ffcc75'];
+  const colors = ['#77c5ff','#b6a1ff','#ff90cd','#43c9db','#5eead4'];
   // Each illustration has a distinct silhouette, so the topology also works without color.
   const art = [
     `<g stroke-linejoin="round" stroke-width="1.6">
@@ -60,31 +60,31 @@
       <path d="m42 32 14-7 13 7-14 7z" fill="#82396f"/>
       <path d="M42 68 89 44V31L42 55Z" fill="#833868" stroke="#f089c9"/>
       <path d="m58 61 10-5v19l-5-2-5 7Z" fill="#9670fa"/></g>`,
-    `<g fill="none" stroke="#ffa38b">
+    `<g fill="none" stroke="#43c9db">
       <circle cx="50" cy="50" r="47" stroke-width=".35" opacity=".3" stroke-dasharray="1 3"/>
       <circle cx="50" cy="50" r="42" stroke-width=".25" opacity=".4"/>
-      <path d="m17 63 33-17 33 17-33 18Z" fill="#4c2338" stroke-width=".65"/>
-      <path d="m17 57 33-17 33 17-33 18Z" fill="#913e47" stroke-width=".8"/>
+      <path d="m17 63 33-17 33 17-33 18Z" fill="#02394e" stroke-width=".65"/>
+      <path d="m17 57 33-17 33 17-33 18Z" fill="#005167" stroke-width=".8"/>
       <path d="M17 44 50 26 83 44V53L50 71 17 53Z" fill="url(#inv-chip)" stroke-width=".8"/>
-      <path d="M17 44 50 62 83 44 50 26Z" fill="#9e433d" stroke="#ffd9bc" stroke-width=".85"/>
+      <path d="M17 44 50 62 83 44 50 26Z" fill="#006172" stroke="#b1fff1" stroke-width=".85"/>
       <path d="m23 44 27-14 27 14-27 14Z" stroke-width=".45" opacity=".7"/>
       <path d="M50 62v9M22 50l23 13m10 1 23-13" stroke-width=".9" stroke-dasharray="1 1.8"/>
-      <g transform="translate(50 44) scale(1 .68)" stroke="#ffe8cc" stroke-width="1.1">
-        <circle r="10.8"/><circle r="3" fill="#ffeddb"/>
+      <g transform="translate(50 44) scale(1 .68)" stroke="#b1fff1" stroke-width="1.1">
+        <circle r="10.8"/><circle r="3" fill="#b1fff1"/>
         ${Array.from({length:7},(_,i)=>`<path d="M0 -3V-14" transform="rotate(${i*360/7})" stroke-linecap="round" stroke-width="2"/>`).join('')}
       </g>
-      <g class="inv-orbit"><circle cx="50" cy="8" r="1.7" fill="#ffe6c5" stroke="none"/><circle cx="50" cy="92" r="1.2" fill="#ff775c" stroke="none"/></g>
+      <g class="inv-orbit"><circle cx="50" cy="8" r="1.7" fill="#b1fff1" stroke="none"/><circle cx="50" cy="92" r="1.2" fill="#01a2b7" stroke="none"/></g>
     </g>`,
     `<g stroke-width="1.4" stroke-linejoin="round">
-      <path d="M14 39 65 15 78 24V69L27 92 14 83Z" fill="#523828" stroke="#d48c4e"/>
-      <path d="M22 29 73 8 86 18V65L35 88 22 78Z" fill="#8a5731" stroke="#eea354"/>
-      <path d="M34 38 86 16V65L34 88Z" fill="url(#inv-gold)" stroke="#ffda9b"/>
-      <path d="m44 48 30-13m-30 23 18-8m-18 18 11-5" stroke="#633c1e" stroke-width="3.5"/>
-      <circle cx="76" cy="72" r="16" fill="#251b25" stroke="#ffd19c" stroke-width="2"/>
-      <path d="m69 72 5 5 9-10" fill="none" stroke="#ffcc8c" stroke-width="3"/></g>`
+      <path d="M14 39 65 15 78 24V69L27 92 14 83Z" fill="#02394e" stroke="#01a2b7"/>
+      <path d="M22 29 73 8 86 18V65L35 88 22 78Z" fill="#006172" stroke="#01a2b7"/>
+      <path d="M34 38 86 16V65L34 88Z" fill="url(#inv-gold)" stroke="#b1fff1"/>
+      <path d="m44 48 30-13m-30 23 18-8m-18 18 11-5" stroke="#02394e" stroke-width="3.5"/>
+      <circle cx="76" cy="72" r="16" fill="#000a25" stroke="#b1fff1" stroke-width="2"/>
+      <path d="m69 72 5 5 9-10" fill="none" stroke="#5eead4" stroke-width="3"/></g>`
   ];
   const icon = (i) => `<svg class="inv-icon" aria-hidden="true" viewBox="0 0 100 100">${art[i]}</svg>`;
-  const defs = [['blue','#a4dbff','#5091ee'],['iris','#ddcdff','#9070fe'],['rose','#ffc8ed','#f060ac'],['chip','#eb7755','#4d2032'],['gold','#ffe8be','#ee9855']]
+  const defs = [['blue','#a4dbff','#5091ee'],['iris','#ddcdff','#9070fe'],['rose','#ffc8ed','#f060ac'],['chip','#43c9db','#02394e'],['gold','#b1fff1','#01a2b7']]
     .map(([id,a,b])=>`<linearGradient id="inv-${id}" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
   root.innerHTML = `
     <div class="inv-top"><span>Runbook Copilot <span class="inv-divider">/</span> Lab replay</span>

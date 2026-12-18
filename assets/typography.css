@@ -1,0 +1,29 @@
+@font-face{
+  font-family:Inter;
+  src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"IBM Plex Mono";
+  src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+
+.tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:0;
+  margin:15px 0 0;
+  list-style:none;
+}
+.tools li{
+  font:500 13px/1.5 Inter,system-ui,sans-serif;
+  padding:4px 12px;
+  border-radius:20px;
+  background:#162540;
+  color:#afc9ef;
+}
+.tools.project-stack{margin:0 0 36px}
