@@ -1,9 +1,6 @@
 /* A self-contained, dark instrument panel on both site themes. */
 .investigation {
-  position:relative;
-  width:min(990px,100vw - 56px);
-  left:50%;
-  transform:translateX(-50%);
+  width:100%;
   margin:36px 0;
   scroll-margin-top:20px;
   container-type:inline-size;
@@ -79,15 +76,20 @@
 }
 .inv-notehead strong {font-size:16px; font-weight:600}
 .inv-notehead span {font:500 13px var(--font-mono);color:var(--tone)}
-.inv-note p,.inv-fallback p {margin:7px 0 0;font-size:16px; line-height:1.5; color:#d3d1e7}
+.inv-note p,.inv-fallback p {margin:7px 0 0;overflow-wrap:anywhere;font-size:16px; line-height:1.5; color:#d3d1e7}
 .inv-footer {font-size:14px;padding-block:17px 20px}
 .inv-footer a:after,.inv-fallback a:after {content:" ↗"}
 .inv-fallback {padding:26px}
 .inv-fallback p {margin-bottom:12px}
 @media(max-width:600px) {
-  .investigation {width:calc(100vw - 24px);border-radius:15px}
+  .investigation {border-radius:15px}
 }
-@container (max-width:740px) {
+@container (600px < width <= 740px) {
+  .inv-map {height:296px}
+  .inv-n0,.inv-n1,.inv-n2 {width:190px}
+}
+@container (max-width:600px) {
+  .investigation :is(.inv-n0,.inv-n1,.inv-n2):focus-visible {outline-offset:0}
   .inv-map {--compact:1;height:348px;background-position:center;background:radial-gradient(ellipse 34% 34% at 30% 68%,#ff866222,transparent)}
   .inv-n0,.inv-n1,.inv-n2 {width:32%;height:113px;top:10px;left:17%;transform:translateX(-50%);flex-direction:column;gap:4px;text-align:center}
   .inv-n1 {left:50%}
