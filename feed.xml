@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Sultan Musa · Engineering notes</title>
+    <link>https://sultanmusa.dev/blog/</link>
+    <description>Practical lessons on building, deploying and operating reliable AI systems.</description>
+    <language>en-us</language>
+    <atom:link href="https://sultanmusa.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>From Unix SysAdmin to AI Engineering</title>
+      <link>https://sultanmusa.dev/blog/from-unix-sysadmin-to-ai-engineering</link>
+      <guid isPermaLink="true">https://sultanmusa.dev/blog/from-unix-sysadmin-to-ai-engineering</guid>
+      <description>How I went from investigating production failures to building a Kubernetes assistant, and a small project you can try with one runbook.</description>
+    </item>
+    <item>
+      <title>From my first RAG pipeline to a Kubernetes copilot</title>
+      <link>https://sultanmusa.dev/blog/from-rag-to-kubernetes-copilot</link>
+      <guid isPermaLink="true">https://sultanmusa.dev/blog/from-rag-to-kubernetes-copilot</guid>
+      <description>What I learned in AI Engineering Buildcamp, the practical assignments, and how I built Kubernetes Runbook Copilot for evidence-based incident investigation.</description>
+    </item>
+    <item>
+      <title>What does an AI engineer actually do?</title>
+      <link>https://sultanmusa.dev/blog/what-does-an-ai-engineer-do</link>
+      <guid isPermaLink="true">https://sultanmusa.dev/blog/what-does-an-ai-engineer-do</guid>
+      <description>Notes from building a first RAG pipeline after 10 years of DevOps work, and where reliability instincts did and didn't transfer.</description>
+    </item>
+  </channel>
+</rss>

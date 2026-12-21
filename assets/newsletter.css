@@ -1,0 +1,62 @@
+#newsletter {
+  margin: 0 0 20px;
+  padding: clamp(20px, 3vw, 30px);
+  background: linear-gradient(120deg,#041c42,#011540);
+  border: 1px solid #244467;
+  border-radius: 14px;
+  color: #e2e8f0;
+  font: 400 16px/1.6 Inter,system-ui,sans-serif;
+  container-type: inline-size;
+}
+#blog #newsletter {margin: 38px 0 0}
+#newsletter .notes-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 13px/1.5 "IBM Plex Mono",monospace;
+  letter-spacing: .08em;
+  color: #5eead4;
+  text-transform: uppercase;
+}
+#newsletter h2 {
+  display: block;
+  color: #e2e8f0;
+  text-transform: none;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.28;
+  letter-spacing: -.028em;
+  margin: 15px 0 10px;
+  text-wrap: balance;
+}
+#newsletter h2::after {content: none}
+#newsletter p {margin: 0; color: #b5c5df; max-width: 56ch; text-wrap: pretty}
+#newsletter .formkit-fields {display: flex; gap: 10px; margin: 22px 0 12px}
+#newsletter input, #newsletter button {
+  font: inherit;
+  min-height: 48px;
+  min-width: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+#newsletter .formkit-field {flex: 1; min-width: 0}
+#newsletter .formkit-alert {margin: 16px 0 0; padding: 0; list-style: none; color: #5eead4}
+#newsletter .formkit-alert-error {color: #ffb9ad}
+#newsletter .formkit-alert:empty {display: none}
+#newsletter input {width: 100%; box-sizing: border-box; background: #000a25; color: #e2e8f0; flex: 1; border: 1px solid #597496}
+#newsletter input::placeholder {color: #94a3b8; opacity: 1}
+#newsletter button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #01a2b7; border: 0; color: #000a25; font-weight: 600; cursor: pointer;
+}
+#newsletter button:is(:hover,:focus-visible) {background: #5eead4}
+#newsletter :focus-visible {outline: 2px solid #5eead4; outline-offset: 3px}
+#newsletter small {display: flex; gap: 4px 16px; flex-wrap: wrap; justify-content: space-between; color: #a4b6d0; font-size: 13px}
+#newsletter small a {color: #adc4ff; text-decoration: underline; text-underline-offset: 3px}
+#newsletter button:disabled {opacity: .72; cursor: wait}
+@container (max-width: 420px) {
+  #newsletter .formkit-fields {flex-direction: column}
+}
+@media (max-width: 400px) {
+  #newsletter {padding: 18px}
+  #newsletter .notes-label {font-size: 12px}
+}
